@@ -2,7 +2,6 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 
-// https://astro.build/config
 export default defineConfig({
   integrations: [
     starlight({
@@ -34,6 +33,19 @@ export default defineConfig({
         {
           tag: "script",
           content: `window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }`,
+        },
+        {
+          tag: "script",
+          content: `
+            document.addEventListener('DOMContentLoaded', function() {
+              document.querySelectorAll('a[href^="http"]').forEach(link => {
+                if (!link.href.startsWith(window.location.origin)) {
+                  link.setAttribute('target', '_blank');
+                  link.setAttribute('rel', 'noopener noreferrer');
+                }
+              });
+            });
+        `,
         },
       ],
     }),
