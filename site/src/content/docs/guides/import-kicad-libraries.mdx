@@ -2,7 +2,9 @@
 title: "Importing KiCad Libraries"
 ---
 
-If you need to use a part that isn't in the official KiCad libraries you will need to import others. 
+import VideoPlayer from '@components/VideoPlayer.astro';
+
+If you need to use a part that isn't in the official KiCad libraries you will need to import others.
 
 Some good places to find footprints are [Component Search Engine](https://componentsearchengine.com/) or [SnapEDA](https://www.snapeda.com/) or you can search online as there are many GitHub repositories containing useful libraries.
 
@@ -17,10 +19,12 @@ Click the folder icon and find and add your symbol library. It is the `.kicad_sy
 
 Click `OK` to save.
 
-## Install a Footprint Library
-Footprint libraries are a bit different and are stored 'unpacked' as a bunch of individual footprints in a folder.
+<VideoPlayer src="/guides/import-kicad-libraries/import-symbol-library.mp4" />
 
-It is basically the same process as the symbol library: from either the main window or the PCB editor go to `Preferences -> Manage Footprint Libraries...`. If you want the to be available from all projects you can add it to the global libraries. Otherwise go to the `Project Specific Libraries` tab.
+## Install a Footprint Library
+Footprint libraries are slightly different since they are stored 'unpacked' as a bunch of individual footprints in a folder but other than that installing them is the same:
+
+From either the main window or the PCB editor go to `Preferences -> Manage Footprint Libraries...`. If you want the to be available from all projects you can add it to the global libraries. Otherwise go to the `Project Specific Libraries` tab.
 
 Click the folder icon and find and add your symbol library. Since they are stored unpacked you need to select the .pretty folder and click Open, and then if you are on Windows, click Open again to select it.
 

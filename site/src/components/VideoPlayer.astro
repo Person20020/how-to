@@ -1,0 +1,53 @@
+---
+interface Props {
+    src: string;
+    poster?: string;
+    title?: string;
+    autoplay?: boolean;
+    loop?: boolean;
+}
+
+const { src, poster, title, autoplay = false, loop = false } = Astro.props;
+---
+
+<div class="video-container">
+    {title && <p class="video-title">{title}</p>}
+    <video
+        class="video-player"
+        controls
+        poster={poster}
+        autoplay={autoplay}
+        loop={loop}
+        preload="metadata"
+    >
+        <source src={src} type="video/mp4" />
+        Your browser doesn't support HTML5 video.
+    </video>
+</div>
+
+<style>
+    .video-container {
+        border: 1px solid var(--sl-color-gray-5);
+        border-radius: 8px;
+        overflow: hidden;
+        margin: 1.5rem 0;
+        background: var(--sl-color-black);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .video-title {
+        margin: 0;
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+        color: var(--sl-color-gray-2);
+        background: var(--sl-color-gray-6);
+        border-bottom: 1px solid var(--sl-color-gray-5);
+    }
+
+    .video-player {
+        width: 100%;
+        display: block;
+        max-height: 480px;
+        margin: 0;
+    }
+</style>
